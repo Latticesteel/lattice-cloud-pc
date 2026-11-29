@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://api.qrserver.com; frame-src 'self' https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <title>Lattice Cloud PC — High-Speed Cloud PCs via Headscale (3D, AI, Video &amp; Gaming)</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #131b2e;
+      --surface-2: #1a243d;
+      --border: #283554;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #06b6d4;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --whatsapp: #25D366;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 48%);
+      color: var(--text); line-height: 1.5; min-height: 100dvh; padding-bottom: 84px;
+    }
+    .hidden { display: none !important; }
+
+    @keyframes float3D {
+      0%, 100% { transform: translateY(0px) rotateX(2deg) rotateY(-2deg); }
+      50% { transform: translateY(-9px) rotateX(-2deg) rotateY(3deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    .hero-3d-svg {
+      width: 155px; height: 125px; animation: float3D 4.5s ease-in-out infinite;
+      filter: drop-shadow(0 14px 24px rgba(59, 130, 246, 0.38)); flex-shrink: 0;
+    }
+    .gpu-3d-svg {
+      width: 105px; height: 78px; animation: float3D 5s ease-in-out infinite reverse;
+      filter: drop-shadow(0 10px 18px rgba(6, 182, 212, 0.3)); flex-shrink: 0;
+    }
+
+    header {
+      background: rgba(19, 27, 46, 0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 12px 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; position: sticky; top: 0; z-index: 50;
+    }
+    .brand { font-size: 1.08rem; font-weight: 800; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand span { background: linear-gradient(90deg, #60a5fa, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .sys-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px;
+      border-radius: 99px; font-size: 0.75rem; font-weight: 700;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: var(--success);
+    }
+    .sys-pill.maint { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); color: var(--warning); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulseGlow 1.5s infinite; }
+
+    .maint-banner {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.25), rgba(239, 68, 68, 0.22));
+      border-bottom: 1px solid var(--warning); color: #fef3c7;
+      text-align: center; padding: 11px 16px; font-size: 0.9rem; font-weight: 700;
+    }
+
+    .toast-bar {
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; border: 1px solid var(--accent); color: #e2e8f0;
+      padding: 10px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.55); z-index: 120; max-width: 92vw;
+    }
+
+    button, .btn {
+      cursor: pointer; border: none; border-radius: 9px; padding: 9px 14px; min-height: 36px;
+      font-size: 0.85rem; font-weight: 600; transition: 0.16s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #2563eb); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-success { background: rgba(16, 185, 129, 0.16); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .btn-success:hover { background: var(--success); color: #052e16; }
+    .btn-warn { background: rgba(245, 158, 11, 0.16); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.38); }
+    .btn-warn:hover { background: var(--warning); color: #090d16; }
+    .btn-outline { background: rgba(255,255,255,0.03); border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-2); border-color: #475569; }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.32); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #052e16; font-weight: 700; }
+    .btn-whatsapp:hover { filter: brightness(1.07); }
+    .btn-sm { padding: 5px 10px; min-height: 30px; font-size: 0.78rem; border-radius: 7px; }
+
+    .container { max-width: 1260px; margin: 0 auto; padding: 18px 14px; }
+    .card {
+      background: linear-gradient(180deg, rgba(26, 36, 61, 0.8) 0%, rgba(19, 27, 46, 0.95) 100%);
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .card-title { font-size: 1.03rem; font-weight: 700; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .promo-card {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.62) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.45); border-radius: var(--radius); padding: 20px;
+      margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .offer-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .offer-pill {
+      background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7; padding: 4px 11px; border-radius: 99px; font-size: 0.75rem; font-weight: 700;
+    }
+    .offer-pill.gold {
+      background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d;
+    }
+    .contact-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+    .chip {
+      background: rgba(9, 13, 22, 0.78); border: 1px solid var(--border); padding: 6px 12px;
+      border-radius: 99px; font-size: 0.79rem; color: #e2e8f0; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .chip:hover { border-color: var(--primary); color: #fff; }
+
+    .tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 15px; margin-bottom: 18px; }
+    .tier-card {
+      background: linear-gradient(160deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tier-card:hover { transform: translateY(-3px); border-color: #60a5fa; box-shadow: 0 14px 30px rgba(37, 99, 235, 0.22); }
+    .tier-card.featured { border-color: rgba(56, 189, 248, 0.65); background: linear-gradient(160deg, rgba(29, 78, 216, 0.26) 0%, rgba(15, 23, 42, 0.97) 100%); }
+    .tier-tag {
+      font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px;
+      padding: 3px 9px; border-radius: 99px; display: inline-block; margin-bottom: 8px;
+      background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+    .tier-card.featured .tier-tag { background: rgba(6, 182, 212, 0.22); color: #67e8f9; border-color: rgba(6, 182, 212, 0.5); }
+    .tier-card.longterm .tier-tag { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border-color: rgba(245, 158, 11, 0.45); }
+    .tier-title { font-size: 1.06rem; font-weight: 800; margin-bottom: 4px; }
+    .tier-sub { font-size: 0.81rem; color: #38bdf8; font-weight: 700; margin-bottom: 10px; }
+    .tier-list { list-style: none; font-size: 0.82rem; color: #cbd5e1; margin-bottom: 14px; }
+    .tier-list li { padding: 3px 0; display: flex; align-items: flex-start; gap: 6px; }
+
+    .offers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .offer-box {
+      background: var(--bg); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 11px; padding: 13px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .promo-chip-code {
+      font-family: monospace; font-weight: 800; font-size: 0.82rem; padding: 3px 8px;
+      border-radius: 6px; background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px dashed rgba(16, 185, 129, 0.5);
+    }
+
+    .timer-banner {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(30, 58, 138, 0.35));
+      border: 1px solid rgba(34, 211, 238, 0.55); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px;
+    }
+    .digital-clock {
+      font-family: "Courier New", Courier, monospace; font-size: clamp(1.35rem, 4vw, 1.9rem);
+      font-weight: 900; letter-spacing: 1px; color: #22d3ee; text-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
+    }
+    .digital-clock.warn { color: var(--warning); text-shadow: 0 0 14px rgba(245, 158, 11, 0.35); }
+    .digital-clock.expired { color: var(--danger); text-shadow: 0 0 14px rgba(239, 68, 68, 0.35); }
+    .timer-custom-msg {
+      margin-top: 10px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 9px; padding: 9px 12px; font-size: 0.86rem; color: #fde68a;
+    }
+
+    .broadcast-banner {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.24), rgba(59, 130, 246, 0.24));
+      border: 1px solid var(--warning); border-radius: var(--radius); padding: 13px 18px;
+      margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    .tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .tab { flex: 1; padding: 10px; text-align: center; cursor: pointer; color: var(--muted); font-weight: 600; border-bottom: 2px solid transparent; }
+    .tab.active { color: #60a5fa; border-bottom-color: var(--primary); }
+    .form-group { margin-bottom: 11px; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; font-weight: 500; }
+    input, textarea, select {
+      width: 100%; padding: 9px 11px; border-radius: 8px; min-height: 36px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.88rem;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); }
+    .pw-wrap { position: relative; }
+    .pw-toggle { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; color: var(--muted); padding: 4px; min-height: auto; font-size: 0.82rem; }
+    .link-btn { background: none; border: none; color: #60a5fa; padding: 0; min-height: auto; font-size: 0.81rem; font-weight: 600; cursor: pointer; text-decoration: underline; }
+    .link-btn:hover { color: #93c5fd; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .stat { background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 13px; }
+    .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-value { font-size: 1.32rem; font-weight: 800; margin-top: 4px; }
+
+    .progress-wrap { background: var(--bg); height: 10px; border-radius: 99px; overflow: hidden; margin: 14px 0 6px; border: 1px solid var(--border); }
+    .progress-bar { height: 100%; background: var(--success); transition: width 0.4s ease; }
+    .badge { padding: 3px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; display: inline-block; }
+    .badge-active { background: rgba(16, 185, 129, 0.16); color: var(--success); }
+    .badge-warn { background: rgba(245, 158, 11, 0.16); color: var(--warning); }
+    .badge-expired { background: rgba(239, 68, 68, 0.18); color: var(--danger); }
+
+    .upi-box {
+      background: var(--bg); border: 1px dashed var(--primary); border-radius: 11px;
+      padding: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .upi-id { font-family: monospace; font-size: 1.02rem; color: #93c5fd; font-weight: 700; }
+    .spec-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid rgba(40, 53, 84, 0.6); font-size: 0.86rem; gap: 8px; }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-key { color: var(--muted); }
+    .cred-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 12px; }
+
+    details.history-dropdown, details.guide-dropdown {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-top: 10px;
+    }
+    details.history-dropdown summary, details.guide-dropdown summary {
+      cursor: pointer; font-weight: 700; font-size: 0.88rem; color: #93c5fd; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    details.history-dropdown summary::-webkit-details-marker, details.guide-dropdown summary::-webkit-details-marker { display: none; }
+
+    .msg-list { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    .msg-item { background: var(--bg); border: 1px solid var(--border); padding: 10px 14px; border-radius: 10px; font-size: 0.86rem; }
+    .msg-reply { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); color: #93c5fd; font-size: 0.83rem; }
+
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--bg); padding: 10px 13px; border-radius: 10px; border: 1px solid var(--border); }
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: #475569; border-radius: 24px; transition: 0.2s; }
+    .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.2s; }
+    input:checked + .slider { background: var(--success); }
+    input:checked + .slider:before { transform: translateX(20px); }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.85); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 100; overflow-y: auto; }
+    .modal { background: var(--surface); border: 1px solid var(--primary); border-radius: 14px; max-width: 660px; width: 100%; padding: 20px; box-shadow: 0 24px 48px rgba(0,0,0,0.65); max-height: 90dvh; overflow-y: auto; }
+
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 640px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+    tr.sos-row { background: rgba(239, 68, 68, 0.12); }
+
+    .wa-float {
+      position: fixed; bottom: 16px; right: 16px; background: var(--whatsapp); color: #052e16;
+      padding: 10px 16px; border-radius: 99px; font-weight: 700; font-size: 0.85rem;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.45); text-decoration: none; display: flex; align-items: center; gap: 7px; z-index: 90;
+    }
+    .wa-float:hover { transform: translateY(-2px); }
+
+    @media (max-width: 640px) {
+      .grid-3 .cred-box[style*="span 2"] { grid-column: span 1 !important; }
+      .wa-float { bottom: 12px; right: 12px; padding: 9px 14px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="status-toast" class="toast-bar hidden"></div>
+
+  <div id="global-maint-banner" class="maint-banner hidden">
+    🛠️ Scheduled Maintenance: We are currently under maintenance and will be back shortly. Thank you for your patience!
+  </div>
+
+  <header>
+    <div class="brand">
+      🖥️ <span>Lattice Cloud PC</span>
+      <span id="header-sys-status" class="sys-pill"><span class="dot"></span> All Cloud PCs Online</span>
+    </div>
+    <div class="nav-right">
+      <div style="display:inline-flex; align-items:center; gap:5px; background:rgba(9,13,22,0.75); padding:3px 8px; border-radius:99px; border:1px solid var(--border);">
+        <span style="font-size:0.74rem; color:var(--muted);">Currency: <strong id="landing-currency-label" style="color:#67e8f9;">INR (₹)</strong></span>
+        <button type="button" id="btn-curr-inr" class="btn-primary btn-sm" style="min-height:24px; padding:2px 8px; font-size:0.72rem;" onclick="switchLandingCurrency('INR')">₹ INR</button>
+        <button type="button" id="btn-curr-usd" class="btn-outline btn-sm" style="min-height:24px; padding:2px 8px; font-size:0.72rem;" onclick="switchLandingCurrency('USD')">$ USD</button>
+      </div>
+      <button type="button" class="btn-outline btn-sm" onclick="openTermsModal()">📜 Terms &amp; Conditions</button>
+      <button type="button" class="btn-outline btn-sm" onclick="sharePortal()">🔗 Share Site</button>
+      <span id="user-greeting" class="hidden" style="font-size:0.82rem; color:var(--muted);"></span>
+      <button type="button" id="btn-nav-signin" class="btn-outline btn-sm" onclick="showAuth('signin')">Sign In</button>
+      <button type="button" id="btn-nav-signup" class="btn-primary btn-sm" onclick="showAuth('signup')">Sign Up</button>
+      <button type="button" id="btn-nav-changepw" class="btn-outline btn-sm hidden" onclick="openChangePasswordModal()">🔑 Change Password</button>
+      <button type="button" id="btn-nav-signout" class="btn-danger btn-sm hidden" onclick="handleSignOut()">Sign Out</button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- HERO & CONTACT DIRECTORY -->
+    <div class="promo-card">
+      <div style="flex:1; min-width:260px;">
+        <div class="offer-pills">
+          <span class="offer-pill">🎁 2-Hour Free Trial (Signed-Up Users Only)</span>
+          <span class="offer-pill gold">🤝 +2 Free Days Per Referral</span>
+          <span class="offer-pill">👥 Minimum 5 Users / Plan</span>
+          <span class="offer-pill">⚡ Headscale • DDR5 • High GPU</span>
+          <span class="offer-pill">🔑 BYOL (User Software/Game Licenses)</span>
+        </div>
+        <h2 style="font-size:1.22rem; margin:4px 0 6px;">High-Speed Cloud PCs via Headscale for 3D Rendering, AI, Video &amp; Gaming</h2>
+        <p style="font-size:0.86rem; color:#cbd5e1;">
+          Built with high-clock processors, high-speed <strong>DDR5 RAM</strong>, and capable graphics cards over <strong>Headscale</strong> for large 3D models, AI workflows, 4K/6K VFX timelines, and high-graphics 3D games for productivity and gaming cafes—targeting low downtime, low latency, and high connectivity. <strong>Minimum 5 users per subscription • User supplies own software/game licenses (BYOL).</strong>
+        </p>
+        <div class="contact-chips">
+          <button type="button" class="chip" style="border-color:var(--whatsapp); color:#86efac; cursor:pointer;" onclick="handleLandingTrialClick()">🎁 Claim 2-Hr Free Trial (Sign Up First)</button>
+          <button type="button" class="chip" style="border-color:#60a5fa; color:#93c5fd; cursor:pointer;" onclick="openTermsModal()">📜 View Terms &amp; Conditions</button>
+          <a href="https://wa.me/919790342116?text=Hi%20admin%2C%20I%20am%20interested%20in%20a%20Custom%20Cloud%20PC%20plan%20(min.%205%20users)." target="_blank" rel="noopener noreferrer" class="chip">🇮🇳 WhatsApp, SMS &amp; Calls: +919790342116</a>
+          <a href="sms:+19547512404?body=Hi%20admin%2C%20I%20am%20interested%20in%20a%20Custom%20Cloud%20PC%20plan%20(min.%205%20users)." class="chip">🇺🇸 SMS &amp; Calls: +19547512404</a>
+          <a href="mailto:business@latticesteel.com?subject=Cloud%20PC%20Plan%20Inquiry%20(Min.%205%20Users)" class="chip">✉️ business@latticesteel.com</a>
+        </div>
+      </div>
+
+      <svg class="hero-3d-svg" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="100" cy="142" rx="68" ry="12" fill="rgba(59,130,246,0.25)"/>
+        <polygon points="100,92 165,118 100,144 35,118" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+        <polygon points="35,118 100,144 100,152 35,126" fill="#0f172a"/>
+        <polygon points="165,118 100,144 100,152 165,126" fill="#172554"/>
+        <polygon points="122,42 152,54 152,108 122,96" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+        <polygon points="152,54 166,48 166,102 152,108" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5"/>
+        <polygon points="122,42 136,36 166,48 152,54" fill="#2563eb"/>
+        <line x1="128" y1="62" x2="146" y2="69" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="128" y1="70" x2="146" y2="77" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="44,34 112,60 112,106 44,80" fill="#090d16" stroke="#38bdf8" stroke-width="2.5"/>
+        <polygon points="50,42 106,63 106,98 50,77" fill="url(#screenGrad)"/>
+        <polygon points="72,91 84,96 84,112 72,107" fill="#475569"/>
+        <polygon points="58,108 98,123 88,128 48,113" fill="#64748b"/>
+        <defs>
+          <linearGradient id="screenGrad" x1="50" y1="42" x2="106" y2="98" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#2563eb"/>
+            <stop offset="1" stop-color="#06b6d4"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- WHO USES CLOUD PC (7 INDUSTRIES & TEAMS) -->
+    <div class="card" style="border-color:rgba(96,165,250,0.42);">
+      <div class="card-title">
+        <span>🚀 Built for Studios, Engineering Teams, Gaming Cafes &amp; Creators</span>
+        <span style="font-size:0.78rem; color:#93c5fd;">Scale seats instantly over Headscale without buying hardware upfront (min. 5 users)</span>
+      </div>
+      <div id="audience-usecases-grid" class="offers-grid"></div>
+    </div>
+
+    <!-- 3D SOFTWARE, AI & 3D GAMES SHOWCASE -->
+    <div class="card" style="border-color:rgba(56,189,248,0.4);">
+      <div class="card-title">
+        <span>🎨 3D Rendering, BIM/CAD, Video &amp; AI Workflows + 🎮 GPU-Powered 3D Gaming (BYOL)</span>
+        <span style="font-size:0.78rem; color:#67e8f9;">Low latency • High connectivity • DDR5 + High GPU • User supplies own licenses</span>
+      </div>
+      <div class="grid-2" style="gap:16px;">
+        <div class="cred-box" style="margin-top:0;">
+          <strong style="color:#6ee7b7; font-size:0.9rem;">📐 3D Rendering, BIM, CAD, VFX &amp; AI Software Supported (15+)</strong>
+          <p style="font-size:0.79rem; color:var(--muted); margin:4px 0 8px;">Run large 3D assemblies, rendering engines, 4K/6K timelines, and AI workloads on Cloud PC via Headscale (BYOL):</p>
+          <div id="software-catalog-list" class="offer-pills"></div>
+        </div>
+        <div class="cred-box" style="margin-top:0;">
+          <strong style="color:#fcd34d; font-size:0.9rem;">🎮 High-Graphics 3D Games for Productivity &amp; Cafes (15+)</strong>
+          <p style="font-size:0.79rem; color:var(--muted); margin:4px 0 8px;">Dedicated graphics card &amp; DDR5 support for gaming cafes and 3D gamers (BYOL game accounts/licenses):</p>
+          <div id="games-catalog-list" class="offer-pills"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVE OFFERS & PROMOCODES SHOWCASE -->
+    <div id="public-offers-card" class="card" style="border-color:rgba(16,185,129,0.4);">
+      <div class="card-title">
+        <span>🏷️ Special Offers &amp; Active Promocodes</span>
+        <span style="font-size:0.78rem; color:#6ee7b7;">Select a promocode and click Update on your PC count (min. 5) to refresh your billable total</span>
+      </div>
+      <div id="user-offers-grid" class="offers-grid">
+        <div class="offer-box">
+          <div>
+            <span class="badge badge-active">🎁 Launch Offer</span>
+            <div style="font-weight:700; margin-top:6px;">2-Hour Free Trial</div>
+            <p style="font-size:0.81rem; color:var(--muted); margin-top:3px;">Sign up free and test 3D, AI, or gaming performance over Headscale before committing (min. 5 users/plan).</p>
+          </div>
+          <div style="font-size:0.78rem; color:#fcd34d;">Code: <span class="promo-chip-code">TRIAL2H</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEAM, ENTERPRISE & LONG-TERM PLAN TIERS (MIN 5 USERS) -->
+    <div id="rental-tiers-showcase" class="tier-grid">
+      <div class="tier-card">
+        <div>
+          <span class="tier-tag">👥 Team Starter • Min. 5 Users</span>
+          <div class="tier-title">Team Cloud PC Plan</div>
+          <div class="tier-sub">5 to 9 Cloud PCs • 30-Day Monthly Cycle</div>
+          <ul class="tier-list">
+            <li>✅ Minimum 5 Users / Cloud PCs</li>
+            <li>✅ Headscale Network Access</li>
+            <li>✅ DDR5 RAM, Fast CPU &amp; High GPU (BYOL)</li>
+            <li>✅ 2-Hour Free Trial for New Sign-Ups</li>
+          </ul>
+        </div>
+        <button type="button" class="btn-outline btn-sm" style="width:100%;" onclick="selectRentalTier('Team Cloud PC (5 PCs)', 5, 30)">Select Team Plan (5 PCs)</button>
+      </div>
+
+      <div class="tier-card featured">
+        <div>
+          <span class="tier-tag">🏢 Most Popular • Studio &amp; Cafe</span>
+          <div class="tier-title">Enterprise &amp; Cafe Bulk Plan</div>
+          <div class="tier-sub">10 to 25+ Cloud PCs • High-Concurrency Nodes</div>
+          <ul class="tier-list">
+            <li>✅ 10+ Dedicated Cloud PC Nodes</li>
+            <li>✅ Custom CPU / High DDR5 RAM / RTX GPU</li>
+            <li>✅ Built for Studios, AI &amp; Gaming Cafes</li>
+            <li>✅ Eligible for Volume Discounts &amp; Promocodes</li>
+          </ul>
+        </div>
+        <button type="button" class="btn-primary btn-sm" style="width:100%;" onclick="selectRentalTier('Enterprise & Cafe Bulk (10 PCs)', 10, 30)">Select Enterprise Plan (10 PCs)</button>
+      </div>
+
+      <div class="tier-card longterm">
+        <div>
+          <span class="tier-tag">📅 Best Value • Long-Term</span>
+          <div class="tier-title">Long-Term Contract</div>
+          <div class="tier-sub">3+ Months • Min. 5 Users</div>
+          <ul class="tier-list">
+            <li>✅ Minimum 5 Cloud PCs Locked for 90+ Days</li>
+            <li>✅ Low Downtime &amp; High Connectivity</li>
+            <li>✅ Priority Hardware &amp; Node Allocation</li>
+            <li>✅ +2 Bonus Days Per Referred Friend</li>
+          </ul>
+        </div>
+        <button type="button" class="btn-warn btn-sm" style="width:100%;" onclick="selectRentalTier('Long-Term (3+ Months / 5+ PCs)', 5, 90)">Select Long-Term Plan</button>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE FAQ SECTION -->
+    <div id="public-faq-card" class="card" style="border-color:rgba(56,189,248,0.38);">
+      <div class="card-title">
+        <span>❓ Frequently Asked Questions — Cloud PC via Headscale</span>
+        <span style="font-size:0.78rem; color:#67e8f9;">5-User Minimum • BYOL • AI • Video • Gaming Cafes</span>
+      </div>
+      <div id="faq-accordion-list"></div>
+    </div>
+
+    <!-- HIGHLIGHTED ADMIN BROADCAST BANNER -->
+    <div id="broadcast-banner" class="broadcast-banner hidden">
+      <div>
+        <strong style="color:var(--warning);">📢 Notice from Admin:</strong>
+        <span id="broadcast-text" style="margin-left:6px;"></span>
+      </div>
+      <button type="button" class="btn-outline btn-sm" onclick="openNoticePopout()">View Popout</button>
+    </div>
+
+    <!-- LANDING / AUTH SECTION -->
+    <div id="auth-section" class="grid-2">
+      <div class="card">
+        <div class="tabs">
+          <div id="tab-signin" class="tab active" onclick="showAuth('signin')">Client Sign In</div>
+          <div id="tab-signup" class="tab" onclick="showAuth('signup')">New Client Sign Up</div>
+        </div>
+
+        <form id="form-signin" onsubmit="handleSignIn(event)">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="signin-email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <label style="margin-bottom:0;">Password</label>
+              <button type="button" class="link-btn" onclick="openForgotPasswordModal()">Forgot Password?</button>
+            </div>
+            <div class="pw-wrap" style="margin-top:4px;">
+              <input type="password" id="signin-password" required placeholder="Enter your password" />
+              <button type="button" class="pw-toggle" onclick="togglePw('signin-password')">👁️</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;">Sign In to Dashboard</button>
+        </form>
+
+        <form id="form-signup" class="hidden" onsubmit="handleSignUp(event)">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="signup-name" required placeholder="Enter your full name" />
+          </div>
+          <div class="form-group">
+            <label>Email ID *</label>
+            <input type="email" id="signup-email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Create Strong Password (min 8 characters) *</label>
+            <div class="pw-wrap">
+              <input type="password" id="signup-password" required minlength="8" placeholder="Create a strong password" />
+              <button type="button" class="pw-toggle" onclick="togglePw('signup-password')">👁️</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number (WhatsApp / SMS) *</label>
+            <input type="tel" id="signup-phone" required placeholder="+91 9876543210 or +1..." />
+          </div>
+          <div class="form-group">
+            <label>Current Address *</label>
+            <textarea id="signup-address" rows="2" required placeholder="Door No, Street, City, State, PIN / Zip"></textarea>
+          </div>
+          <div class="grid-2" style="gap:10px;">
+            <div class="form-group">
+              <label>Initial PC Count (Default 0 • Min. 5 Users)</label>
+              <input type="number" id="signup-pccount" min="0" max="200" value="0" />
+            </div>
+            <div class="form-group">
+              <label>Referred By (+2 Free Days!)</label>
+              <input type="text" id="signup-ref" placeholder="Friend's name" />
+            </div>
+          </div>
+
+          <div id="kyc-signup-fields" class="hidden">
+            <div class="form-group">
+              <label>Company / ID Reference Number *</label>
+              <input type="text" id="signup-aadhaar" maxlength="24" placeholder="Enter company or ID reference" />
+            </div>
+            <div class="form-group">
+              <label>Verification Document (JPG, PNG, WEBP, or PDF — Auto-Compressed) *</label>
+              <input type="file" id="signup-proof" accept="image/jpeg,image/png,image/webp,.pdf" />
+              <small style="color:var(--muted); font-size:0.74rem;">Images auto-compressed; max 750 KB.</small>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:6px;">
+            <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; color:#cbd5e1;">
+              <input type="checkbox" id="signup-terms-agree" required style="width:auto; min-height:auto; margin-top:3px;" />
+              <span>I agree to the <button type="button" class="link-btn" onclick="openTermsModal()">Terms &amp; Conditions</button>, minimum 5-user rule, Headscale usage, and BYOL license responsibility.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width:100%;">Create Account &amp; Unlock 2-Hr Trial</button>
+        </form>
+        <p id="auth-msg" style="margin-top:12px; font-size:0.84rem; color:var(--warning); text-align:center;"></p>
+      </div>
+
+      <!-- Custom Cloud PC Quote Builder -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px;">
+          <div>
+            <div style="font-size:1.05rem; font-weight:700;">🛠️ Custom Cloud PC Quote Builder (Min. 5 Users)</div>
+            <p style="font-size:0.83rem; color:var(--muted); margin-top:3px;">
+              Configure specs &amp; user count (minimum 5 users) for 3D, AI, video, or gaming via Headscale (BYOL).
+            </p>
+          </div>
+          <svg class="gpu-3d-svg" viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="80,18 145,48 80,78 15,48" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+            <polygon points="15,48 80,78 80,98 15,68" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5"/>
+            <polygon points="145,48 80,78 80,98 145,68" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+            <ellipse cx="58" cy="48" rx="16" ry="9" fill="#090d16" stroke="#38bdf8" stroke-width="2"/>
+            <ellipse cx="102" cy="48" rx="16" ry="9" fill="#090d16" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="58" cy="48" r="4" fill="#22d3ee"/>
+            <circle cx="102" cy="48" r="4" fill="#22d3ee"/>
+            <line x1="30" y1="68" x2="65" y2="84" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="grid-2" style="gap:10px;">
+          <div class="form-group">
+            <label>Processor (CPU)</label>
+            <select id="q-cpu">
+              <option>High-Clock Desktop / Workstation CPU</option>
+              <option>Multi-Core AI &amp; 3D Render CPU</option>
+              <option>Esports &amp; Cafe High-FPS CPU</option>
+              <option>Custom Spec Request</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>DDR5 RAM Memory</label>
+            <select id="q-ram">
+              <option>32 GB DDR5 High-Speed</option>
+              <option selected>64 GB DDR5 High-Speed</option>
+              <option>128 GB DDR5 High-Speed</option>
+              <option>16 GB DDR5 High-Speed</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          <div class="form-group">
+            <label>Graphics Card (GPU)</label>
+            <select id="q-gpu">
+              <option>High-VRAM 3D &amp; AI Graphics Card</option>
+              <option>Flagship 24GB+ Graphics Card</option>
+              <option>Cafe 3D Gaming Graphics Card</option>
+              <option>Custom GPU Requirement</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Users / Cloud PCs &amp; Duration (Min. 5)</label>
+            <select id="q-dur">
+              <option value="Team Plan (5–9 Cloud PCs) — 30-Day Cycle">5–9 Cloud PCs (Team) — 30-Day Cycle</option>
+              <option value="Enterprise / Cafe Bulk (10+ Cloud PCs) — 30-Day Cycle">10+ Cloud PCs (Enterprise / Cafe) — 30-Day Cycle</option>
+              <option value="Long-Term Contract (3+ Months, Min. 5 Cloud PCs)">Long-Term (3+ Months, Min. 5 Cloud PCs)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Your 3D / AI / Video Software or 3D Games (BYOL — User License)</label>
+          <input type="text" id="q-soft" placeholder="e.g., BIM, Tekla, SolidWorks, ComfyUI, EA Sports FC..." />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-whatsapp" style="flex:1;" onclick="sendCustomQuote('wa')">🇮🇳 WhatsApp (+91)</button>
+          <button type="button" class="btn-primary" style="flex:1;" onclick="sendCustomQuote('sms_us')">🇺🇸 SMS (+1)</button>
+          <button type="button" class="btn-outline" style="flex:1;" onclick="sendCustomQuote('email')">✉️ Email Quote</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLIENT DASHBOARD -->
+    <div id="client-dashboard" class="hidden">
+
+      <div id="client-hourly-timer-card" class="timer-banner hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:0.76rem; text-transform:uppercase; letter-spacing:0.8px; color:#67e8f9; font-weight:800;">
+              ⏱️ Active Cloud PC Timer (<span id="client-timer-machine">Assigned Cloud PC</span>)
+            </div>
+            <div id="client-digital-clock" class="digital-clock">102h 00m 00s</div>
+            <div id="client-timer-meta" style="font-size:0.82rem; color:#cbd5e1; margin-top:2px;">
+              Cycle: 102 Hours • Updated Renewal Timing: --
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a id="client-timer-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">🇮🇳 Request Timer Renewal (WhatsApp)</a>
+            <a id="client-timer-sms-btn" href="#" class="btn btn-outline btn-sm">🇺🇸 SMS Renewal</a>
+          </div>
+        </div>
+        <div id="client-timer-custom-msg" class="timer-custom-msg hidden"></div>
+      </div>
+
+      <div id="client-verify-alert" class="card hidden" style="border-color:var(--warning); background:rgba(245,158,11,0.08);">
+        <strong id="verify-alert-title" style="color:var(--warning);">⏳ Awaiting Payment &amp; Service Activation</strong>
+        <p id="verify-alert-desc" style="font-size:0.87rem; color:var(--muted); margin-top:4px;">
+          Your expiry countdown will start once your payment is received and activated by admin.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          <button type="button" id="btn-request-service" class="btn-primary btn-sm" onclick="requestServiceActivation()">🚀 Request Service Activation</button>
+          <a id="btn-wa-verify-nudge" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">🇮🇳 WhatsApp (+91)</a>
+          <a id="btn-sms-verify-nudge" href="#" class="btn btn-outline btn-sm">🇺🇸 SMS (+1)</a>
+        </div>
+      </div>
+
+      <div id="client-trial-card" class="card" style="border-color:rgba(16,185,129,0.45); background:linear-gradient(90deg, rgba(16,185,129,0.12), rgba(19,27,46,0.94));">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div>
+            <strong style="color:#6ee7b7; font-size:0.98rem;">🎁 Exclusive Member Perk: 2-Hour Free Trial</strong>
+            <p id="client-trial-sub" style="font-size:0.84rem; color:var(--muted); margin-top:2px;">
+              Test Headscale connectivity, DDR5 speed, and graphics performance with your own 3D, AI, video, or gaming setup (BYOL) before paying.
+            </p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="btn-book-trial" class="btn-whatsapp btn-sm" onclick="bookSignedUpFreeTrial('wa')">🎁 Book Trial (WhatsApp)</button>
+            <button type="button" class="btn-outline btn-sm" onclick="bookSignedUpFreeTrial('sms')">🇺🇸 Book Trial (SMS)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>⏳ Plan Period, User/PC Count &amp; Renewal Status <span id="disp-selected-tier" class="badge badge-active" style="margin-left:6px;">Not Selected</span></span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span id="verify-badge" class="badge badge-warn">Not Activated</span>
+            <span id="status-badge" class="badge badge-warn">Default: 0 PCs</span>
+            <button type="button" id="btn-sos-reboot" class="btn-danger btn-sm" onclick="triggerRebootSOS()">🚨 Cloud PC Frozen / Need Reboot</button>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="stat">
+            <div class="stat-label">Per-PC Rate &amp; Discount</div>
+            <div class="stat-value" id="disp-unit-rate">₹0</div>
+            <div id="disp-discount-note" style="font-size:0.75rem; color:var(--success); margin-top:2px;">Enter PC count (min 5) &amp; click Update</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">PC Count (Default 0 • Min. 5)</div>
+            <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+              <input type="number" id="client-pc-qty" min="0" max="200" value="0" style="width:78px; padding:6px 8px; font-weight:800; font-size:1.05rem;" />
+              <button type="button" class="btn-primary btn-sm" onclick="updateClientPcQty()">Update</button>
+            </div>
+            <div style="font-size:0.73rem; color:var(--muted); margin-top:3px;">Default 0 • Min. 5 users/PCs per plan</div>
+          </div>
+          <div class="stat" style="border-color:var(--primary);">
+            <div class="stat-label" id="disp-bill-label">Billable Price (After Update)</div>
+            <div class="stat-value" id="disp-total-payable" style="color:#60a5fa;">₹0</div>
+            <div id="disp-calc-breakdown" style="font-size:0.74rem; color:var(--muted); margin-top:2px;">Set PC count (min 5) &amp; click Update</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Balance Days Remaining</div>
+            <div class="stat-value" id="disp-balance-days" style="color:var(--muted);">--</div>
+            <div id="disp-period-sub" style="font-size:0.74rem; color:var(--muted); margin-top:2px;">Starts upon payment approval</div>
+          </div>
+        </div>
+
+        <div class="cred-box" style="margin-top:14px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px;">
+            <div style="flex:1; min-width:210px;">
+              <label><strong>🎟️ Select Promocode</strong></label>
+              <select id="client-promocode-select" onchange="applySelectedPromocode()">
+                <option value="">-- No Promocode Selected --</option>
+              </select>
+            </div>
+            <div style="flex:1; min-width:180px;">
+              <label>Or Type Code Manually</label>
+              <div style="display:flex; gap:6px;">
+                <input type="text" id="client-promocode-input" placeholder="e.g. LATTICE10" style="text-transform:uppercase;" />
+                <button type="button" class="btn-primary btn-sm" onclick="applyTypedPromocode()">Apply</button>
+              </div>
+            </div>
+            <button type="button" class="btn-outline btn-sm" onclick="clearAppliedPromocode()">Clear Code</button>
+          </div>
+          <div id="client-promo-feedback" style="font-size:0.8rem; color:#6ee7b7; margin-top:6px;"></div>
+        </div>
+
+        <div id="client-installment-card" class="cred-box hidden" style="border-color:rgba(245,158,11,0.55); background:rgba(245,158,11,0.06);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <strong style="color:#fcd34d; font-size:0.92rem;">💰 Service Balance &amp; Installment Breakdown</strong>
+            <button type="button" id="btn-request-part-payment" class="btn-warn btn-sm hidden" onclick="openPartPaymentRequestModal()">📝 Request Part Payment</button>
+          </div>
+          <div class="grid-4" style="gap:10px;">
+            <div class="stat">
+              <div class="stat-label">Total Billable</div>
+              <div class="stat-value" id="inst-total-billable" style="font-size:1.1rem;">₹0</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Partial Paid</div>
+              <div class="stat-value" id="inst-partial-paid" style="font-size:1.1rem; color:var(--success);">₹0</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Balance Remaining</div>
+              <div class="stat-value" id="inst-balance-rem" style="font-size:1.1rem; color:var(--warning);">₹0</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Next Part / Full Due</div>
+              <div style="font-size:0.82rem; font-weight:700; margin-top:4px;">Next: <span id="inst-next-date" style="color:#67e8f9;">--</span></div>
+              <div style="font-size:0.82rem; font-weight:700;">Full: <span id="inst-full-date" style="color:#fcd34d;">--</span></div>
+            </div>
+          </div>
+          <div id="inst-schedule-list" style="margin-top:8px; font-size:0.8rem; color:#cbd5e1;"></div>
+        </div>
+
+        <div class="progress-wrap">
+          <div id="days-progress" class="progress-bar" style="width: 0%;"></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; font-size:0.82rem; color:var(--muted); gap:6px;">
+          <span>Start Date: <strong id="disp-start" style="color:var(--text);">Not Started</strong></span>
+          <span>Expiry / Renewal Date: <strong id="disp-expiry" style="color:var(--warning);">Starts After Payment</strong></span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">💳 Payment, Receipt Summary &amp; Proof Upload</div>
+          <div id="inr-upi-section">
+            <p style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;">
+              Displayed amount: <strong id="qr-amount-label" style="color:var(--text);">₹0</strong> (<strong id="qr-qty-label" style="color:var(--text);">0 PCs</strong>). After paying, view your receipt summary, upload your payment receipt proof, and intimate admin.
+            </p>
+            <div class="upi-box">
+              <div>
+                <div style="font-size:0.74rem; color:var(--muted);">UPI ID</div>
+                <div class="upi-id">9790342116@icici</div>
+                <button type="button" class="btn-outline btn-sm" style="margin-top:8px;" onclick="copyText('9790342116@icici', 'UPI ID copied!')">📋 Copy UPI ID</button>
+              </div>
+              <img id="upi-qr" alt="UPI QR" style="width:106px; height:106px; border-radius:8px; background:#fff; padding:4px;" />
+            </div>
+          </div>
+
+          <div id="usd-pay-section" class="hidden">
+            <div class="upi-box">
+              <div>
+                <div style="font-size:0.85rem; color:#93c5fd; font-weight:700;">International / USD Billing (<span id="usd-total-label">$0</span>)</div>
+                <div style="font-size:0.83rem; color:var(--muted); margin-top:4px;">
+                  Contact us via Email (<strong>business@latticesteel.com</strong>) or SMS (<strong>+19547512404</strong>) for international payment instructions.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cred-box" style="border-color:rgba(59,130,246,0.45);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="font-size:0.86rem; color:#93c5fd;">🧾 Payment Summary Receipt</strong>
+              <span id="receipt-summary-date" style="font-size:0.75rem; color:var(--muted);">--</span>
+            </div>
+            <div id="receipt-summary-lines" style="font-size:0.81rem; color:#cbd5e1; margin-top:6px;"></div>
+          </div>
+
+          <div class="cred-box">
+            <strong style="font-size:0.85rem; color:#6ee7b7;">📤 Upload Payment Receipt Proof (Locked Once Submitted)</strong>
+            <p style="font-size:0.75rem; color:var(--muted); margin-top:2px;">
+              Images are automatically compressed before upload. Submitted receipts cannot be modified or deleted by you—use "Add Extra Receipt" anytime.
+            </p>
+            <div class="grid-2" style="gap:8px; margin-top:8px;">
+              <input type="text" id="user-receipt-note" placeholder="Ref / UTR / Note (e.g., UPI Ref 12345)" />
+              <input type="file" id="user-receipt-file" accept="image/jpeg,image/png,image/webp,.pdf" />
+            </div>
+            <button type="button" class="btn-primary btn-sm" style="margin-top:8px;" onclick="uploadUserPaymentReceipt()">➕ Submit / Add Extra Receipt</button>
+
+            <div id="client-uploaded-receipts-list" style="margin-top:10px; font-size:0.8rem;"></div>
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+            <a id="btn-wa-renew" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="flex:1;">🇮🇳 WhatsApp (+91)</a>
+            <a id="btn-sms-renew-us" href="#" class="btn btn-primary" style="flex:1;">🇺🇸 SMS (+1)</a>
+            <a id="btn-email-renew" href="#" class="btn btn-outline" style="flex:1;">✉️ Email</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🖥️ Your Assigned Cloud PC &amp; Headscale Login</div>
+          <div class="spec-row"><span class="spec-key">Processor (CPU)</span><strong id="spec-cpu">Pending Assignment</strong></div>
+          <div class="spec-row"><span class="spec-key">DDR5 Memory (RAM)</span><strong id="spec-ram">--</strong></div>
+          <div class="spec-row"><span class="spec-key">Graphics Card (GPU)</span><strong id="spec-gpu">--</strong></div>
+          <div class="spec-row"><span class="spec-key">Storage</span><strong id="spec-storage">--</strong></div>
+          <div class="spec-row"><span class="spec-key">BYOL Software / Game Notes</span><strong id="spec-notes">--</strong></div>
+
+          <div class="cred-box">
+            <div style="font-size:0.75rem; color:#60a5fa; font-weight:700; margin-bottom:6px; text-transform:uppercase;">🔐 Headscale Connection Credentials</div>
+            <div class="spec-row">
+              <span class="spec-key">Headscale IP</span>
+              <span><strong id="hs-ip" style="font-family:monospace;">--</strong> <button type="button" class="btn-outline btn-sm" onclick="copyElem('hs-ip')">Copy</button></span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Headscale / Session Port</span>
+              <span>
+                <strong id="hs-port" data-port="" style="font-family:monospace; color:#fcd34d;">XXXX</strong>
+                <button type="button" id="btn-toggle-port" class="btn-outline btn-sm" onclick="toggleHsPort()">Show Port</button>
+                <button type="button" class="btn-outline btn-sm" onclick="copyHsPort()">Copy</button>
+              </span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Session Username</span>
+              <span><strong id="hs-user" style="font-family:monospace;">--</strong> <button type="button" class="btn-outline btn-sm" onclick="copyElem('hs-user')">Copy</button></span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Session Password</span>
+              <span>
+                <strong id="hs-pass" data-secret="" style="font-family:monospace;">••••••••</strong>
+                <button type="button" class="btn-outline btn-sm" onclick="toggleHsPass()">Show</button>
+                <button type="button" class="btn-outline btn-sm" onclick="copyHsPass()">Copy</button>
+              </span>
+            </div>
+          </div>
+
+          <details class="guide-dropdown">
+            <summary>
+              <span>📘 Headscale Connection Quick-Guide (BYOL)</span>
+              <span>▼</span>
+            </summary>
+            <ol style="margin-top:8px; padding-left:18px; font-size:0.81rem; color:#cbd5e1; line-height:1.55;">
+              <li>Join your assigned <strong>Headscale</strong> tailnet so your device can reach your Cloud PC IP with low latency.</li>
+              <li>Click <strong>Show Port</strong> above to view your assigned port (hidden as <code>XXXX</code> by default).</li>
+              <li>Connect to your Cloud PC over Headscale using your <strong>Session Username</strong> and <strong>Session Password</strong>.</li>
+              <li>Sign in with your own software or game licenses (<strong>BYOL</strong>) to run 3D rendering, AI workflows, 4K/6K video, or 3D games.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">💬 Post Requirement / Request Support</div>
+          <div id="client-msg-list" class="msg-list"></div>
+          <form onsubmit="submitRequirement(event)" style="display:flex; gap:8px;">
+            <input type="text" id="req-input" required placeholder="Need Headscale help, spec upgrade, or support? Type here..." />
+            <button type="submit" class="btn-primary">Send</button>
+          </form>
+          <div id="post-msg-wa-prompt" class="hidden" style="margin-top:10px; background:rgba(37,211,102,0.12); border:1px solid var(--whatsapp); padding:9px 12px; border-radius:9px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span style="font-size:0.82rem;">✅ Posted! Notify admin directly:</span>
+            <div style="display:flex; gap:6px;">
+              <a id="post-msg-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">🇮🇳 WhatsApp</a>
+              <a id="post-msg-sms-link" href="#" class="btn btn-primary btn-sm">🇺🇸 SMS</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🧾 Past Payments, Receipts &amp; Referral Rewards</div>
+
+          <details class="history-dropdown" open>
+            <summary>
+              <span>📂 Past Payments, Trials &amp; History (<span id="hist-count">0</span>)</span>
+              <span>▼</span>
+            </summary>
+            <div class="table-wrap" style="margin-top:10px; max-height:200px; overflow-y:auto;">
+              <table>
+                <thead>
+                  <tr><th>Date</th><th>Plan / Type</th><th>PCs</th><th>Amount</th><th>Expiry</th></tr>
+                </thead>
+                <tbody id="client-history-tbody">
+                  <tr><td colspan="5" style="color:var(--muted);">No past payments or trials recorded yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <div class="cred-box" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-color:rgba(245,158,11,0.45);">
+            <div>
+              <strong style="font-size:0.87rem; color:#fcd34d;">🤝 Refer a Friend = +2 Free Days!</strong>
+              <div style="font-size:0.78rem; color:var(--muted);">Share your link—every friend who joins adds +2 free days to your plan</div>
+            </div>
+            <button type="button" class="btn-whatsapp btn-sm" onclick="shareClientReferral()">📲 Share Referral Link</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
+    <div id="admin-dashboard" class="hidden">
+      <div class="card" style="border-color:var(--primary);">
+        <div class="card-title">
+          <span>🛡️ Admin Control Center (admin)</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <span id="admin-alert-counter" class="badge badge-warn">0 Pending/Req | 0 Trials | 0 SOS</span>
+            <button type="button" class="btn-primary btn-sm" onclick="openAddClientModal()">➕ Add New Client</button>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div>
+            <label><strong>📢 Highlighted Notice &amp; Popout</strong></label>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <input type="text" id="admin-broadcast-input" placeholder="Pops up live on all client screens..." />
+              <button type="button" class="btn-primary btn-sm" onclick="saveBroadcast()">Post</button>
+              <button type="button" class="btn-outline btn-sm" onclick="clearBroadcast()">Clear</button>
+            </div>
+          </div>
+
+          <div>
+            <label><strong>🪪 Sign-Up Proof Toggle</strong></label>
+            <div class="switch-row" style="margin-top:6px;">
+              <div>
+                <div style="font-size:0.84rem; font-weight:600;">ID &amp; Proof</div>
+                <div style="font-size:0.72rem; color:var(--muted);" id="kyc-status-label">Currently OFF</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-kyc" onchange="toggleKycSetting(this.checked)" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label><strong>🟢 Server Status (Popout)</strong></label>
+            <div class="switch-row" style="margin-top:6px;">
+              <div>
+                <div style="font-size:0.84rem; font-weight:600;" id="sys-toggle-title">All Cloud PCs Online</div>
+                <div style="font-size:0.72rem; color:var(--muted);">Status alert</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-sys" checked onchange="toggleSysSetting(this.checked)" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label><strong>👁️ Show Timer to All Users</strong></label>
+            <div class="switch-row" style="margin-top:6px;">
+              <div>
+                <div style="font-size:0.84rem; font-weight:600;" id="show-timer-all-label">OFF (Per-User Only)</div>
+                <div style="font-size:0.72rem; color:var(--muted);">Toggle ON for everyone</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-show-timer-all" onchange="toggleShowTimerToAll(this.checked)" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:rgba(16,185,129,0.5);">
+        <div class="card-title">
+          <span>🏷️ Offers &amp; Promocodes Manager (Add, Edit &amp; Save)</span>
+          <span style="font-size:0.78rem; color:var(--muted);">Active promocodes can be chosen by users on the payment section</span>
+        </div>
+
+        <div class="grid-2" style="gap:16px;">
+          <div class="cred-box" style="margin-top:0;">
+            <strong style="font-size:0.88rem; color:#6ee7b7;">🎁 Add / Edit Offer</strong>
+            <input type="hidden" id="edit-offer-idx" value="-1" />
+            <div class="grid-2" style="gap:8px; margin-top:8px;">
+              <div class="form-group"><label>Offer Badge / Tag</label><input type="text" id="offer-tag-inp" placeholder="e.g., Team Special" /></div>
+              <div class="form-group"><label>Offer Title *</label><input type="text" id="offer-title-inp" placeholder="e.g., 10% Off 5+ PCs" /></div>
+            </div>
+            <div class="grid-2" style="gap:8px;">
+              <div class="form-group"><label>Linked Code (Optional)</label><input type="text" id="offer-code-inp" placeholder="e.g., TEAM10" /></div>
+              <div class="form-group">
+                <label>Status</label>
+                <select id="offer-active-inp">
+                  <option value="true">Active (Visible to Users)</option>
+                  <option value="false">Hidden / Draft</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group"><label>Description *</label><input type="text" id="offer-desc-inp" placeholder="Short details shown to users..." /></div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn-success btn-sm" onclick="saveOfferItem()">💾 Save Offer</button>
+              <button type="button" class="btn-outline btn-sm" onclick="resetOfferForm()">Reset</button>
+            </div>
+            <div id="admin-offers-list" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="cred-box" style="margin-top:0;">
+            <strong style="font-size:0.88rem; color:#93c5fd;">🎟️ Add / Edit Promocode</strong>
+            <input type="hidden" id="edit-promo-idx" value="-1" />
+            <div class="grid-2" style="gap:8px; margin-top:8px;">
+              <div class="form-group"><label>Promo Code *</label><input type="text" id="promo-code-inp" placeholder="e.g., LATTICE10" style="text-transform:uppercase;" /></div>
+              <div class="form-group">
+                <label>Discount Type</label>
+                <select id="promo-type-inp">
+                  <option value="percent">Percentage (%)</option>
+                  <option value="flat">Flat Amount (₹ / $)</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2" style="gap:8px;">
+              <div class="form-group"><label>Discount Value *</label><input type="number" id="promo-val-inp" min="0" value="10" /></div>
+              <div class="form-group">
+                <label>Status</label>
+                <select id="promo-active-inp">
+                  <option value="true">Active (Selectable by Users)</option>
+                  <option value="false">Inactive</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group"><label>Note / Eligibility</label><input type="text" id="promo-note-inp" placeholder="e.g., Valid for 5+ PC monthly plan" /></div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn-primary btn-sm" onclick="savePromoItem()">💾 Save Promocode</button>
+              <button type="button" class="btn-outline btn-sm" onclick="resetPromoForm()">Reset</button>
+            </div>
+            <div id="admin-promos-list" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:rgba(34, 211, 238, 0.55);">
+        <div class="card-title">
+          <span>⏱️ Per-User Timer, Update Time, Reset Time &amp; Direct User Message (Default: <span id="disp-default-hours">102</span>h)</span>
+          <span style="font-size:0.78rem; color:var(--muted);">Updates reflect live on each user's dashboard</span>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="cred-box" style="margin-top:0;">
+            <label><strong>⚙️ Edit Default Constant Hours</strong></label>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <input type="number" id="admin-default-hours-inp" min="1" max="9999" value="102" />
+              <button type="button" class="btn-primary btn-sm" onclick="saveDefaultTimerHours()">Save Default</button>
+            </div>
+            <small style="color:var(--muted); font-size:0.73rem;">Used for Reset Time unless custom hours are set.</small>
+          </div>
+
+          <div class="cred-box" style="margin-top:0; grid-column: span 2;">
+            <label><strong>🖥️ Per-User Timer, Custom Renewal Hours ("Update Time") &amp; Direct Message</strong></label>
+            <div class="grid-3" style="gap:8px; margin-top:6px;">
+              <select id="timer-target-uid" onchange="loadUserTimerFieldsToForm(this.value)">
+                <option value="">-- Select User / ID --</option>
+              </select>
+              <input type="text" id="timer-machine-name" placeholder="Cloud PC Name / ID (e.g., NODE-01)" />
+              <input type="number" id="timer-custom-hours-inp" min="1" max="9999" placeholder="Custom Hours (e.g. 102 or 72)" />
+            </div>
+
+            <div class="grid-2" style="gap:8px; margin-top:8px; align-items:center;">
+              <select id="timer-user-visibility">
+                <option value="show">Visibility: Show Timer to This User</option>
+                <option value="auto">Visibility: Active Timer Only</option>
+                <option value="hide">Visibility: Hide Timer from User</option>
+              </select>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn-primary btn-sm" onclick="updateSelectedUserTimer()">🕒 Update Time</button>
+                <button type="button" class="btn-warn btn-sm" onclick="resetSelectedUserTimer()">🔄 Reset Time (<span id="btn-hrs-lbl">102</span>h)</button>
+                <button type="button" class="btn-danger btn-sm" onclick="stopUserTimer()">Stop</button>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; margin-top:8px; align-items:center; flex-wrap:wrap;">
+              <input type="text" id="timer-custom-msg" style="flex:1; min-width:220px;" placeholder="Type message or renewal note for this specific user..." />
+              <button type="button" class="btn-whatsapp btn-sm" onclick="sendDirectMessageToSelectedUser()">📨 Send Message to User</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>User &amp; Cloud PC ID</th>
+                <th>Cycle &amp; Visibility</th>
+                <th>Live Balance &amp; Renewal Time</th>
+                <th>Direct User Message</th>
+                <th>Quick Per-User Controls</th>
+              </tr>
+            </thead>
+            <tbody id="admin-timers-tbody">
+              <tr><td colspan="5" style="color:var(--muted);">Loading users...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>👥 Client Management, Part Payment Toggle, Receipts &amp; Headscale</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Client &amp; Referral</th>
+                <th>Service Status, Trial &amp; SOS</th>
+                <th>PC Qty (5+), Rate, Part Pay &amp; Expiry</th>
+                <th>Cloud PC Specs, Port &amp; Headscale</th>
+                <th>Quick Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📩 Client Requirements &amp; Replies</div>
+        <div id="admin-msg-list" class="msg-list" style="max-height:360px;"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TERMS & CONDITIONS MODAL -->
+  <div id="terms-modal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:720px;">
+      <h3 style="margin-bottom:8px; color:#60a5fa;">📜 Terms &amp; Conditions — Lattice Cloud PC</h3>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
+        Effective for all Cloud PC plans via Headscale (minimum 5 users per subscription, BYOL software/game licensing).
+      </p>
+      <div id="terms-content-list"></div>
+      <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+        <button type="button" class="btn-primary btn-sm" onclick="closeTermsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPOUT MODAL -->
+  <div id="popout-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 id="modal-title" style="margin-bottom:10px; color:var(--warning);">🔔 Notice</h3>
+      <p id="modal-body" style="font-size:0.92rem; color:var(--text); margin-bottom:18px; white-space:pre-line;"></p>
+      <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+        <button type="button" id="modal-renew-timer-btn" class="btn-success btn-sm hidden" onclick="renewFromModal()">🔄 Reset Timer Now</button>
+        <a id="modal-wa-btn" href="https://wa.me/919790342116" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">🇮🇳 WhatsApp (+91)</a>
+        <a href="sms:+19547512404" class="btn btn-primary btn-sm">🇺🇸 SMS (+1)</a>
+        <a href="mailto:business@latticesteel.com" class="btn btn-outline btn-sm">✉️ Email</a>
+        <button type="button" class="btn-outline btn-sm" onclick="closeModal()">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECURE PASSWORD RESET MODAL (Firebase Signed Email Link) -->
+  <div id="forgot-pw-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 style="margin-bottom:8px; color:#60a5fa;">🔐 Reset Account Password</h3>
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">
+        Enter your registered email address to receive a secure password reset link directly from Firebase Authentication.
+      </p>
+      <div class="form-group">
+        <label>Registered Email Address *</label>
+        <input type="email" id="fp-email" placeholder="you@example.com" />
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn-outline btn-sm" onclick="closeForgotPasswordModal()">Cancel</button>
+        <button type="button" class="btn-primary btn-sm" onclick="sendSecurePasswordReset()">📧 Send Reset Link</button>
+      </div>
+      <p id="fp-status-msg" style="margin-top:12px; font-size:0.83rem; color:var(--warning);"></p>
+    </div>
+  </div>
+
+  <!-- CLIENT CHANGE PASSWORD MODAL -->
+  <div id="change-pw-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 style="margin-bottom:8px; color:#60a5fa;">🔑 Change Your Account Password</h3>
+      <p style="font-size:0.83rem; color:var(--muted); margin-bottom:12px;">
+        Update your login password anytime (minimum 8 characters).
+      </p>
+      <div class="form-group">
+        <label>Current Password (required if session is older)</label>
+        <input type="password" id="cp-current-pass" placeholder="Enter current password" />
+      </div>
+      <div class="form-group">
+        <label>New Password (min 8 characters) *</label>
+        <input type="password" id="cp-new-pass" minlength="8" placeholder="Enter new password" />
+      </div>
+      <div class="form-group">
+        <label>Confirm New Password *</label>
+        <input type="password" id="cp-confirm-pass" minlength="8" placeholder="Re-enter new password" />
+      </div>
+      <p id="cp-status-msg" style="font-size:0.82rem; color:var(--warning); margin-bottom:10px;"></p>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn-outline btn-sm" onclick="closeChangePasswordModal()">Cancel</button>
+        <button type="button" class="btn-primary btn-sm" onclick="submitChangePassword()">Update Password</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLIENT REQUEST PART PAYMENT MODAL -->
+  <div id="client-partpay-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 style="margin-bottom:8px; color:#fcd34d;">📝 Request Part Payment</h3>
+      <p style="font-size:0.83rem; color:var(--muted); margin-bottom:12px;">
+        Submit your proposed partial payment amount and next payment date for admin review.
+      </p>
+      <div class="form-group">
+        <label>Proposed Part Payment Amount *</label>
+        <input type="number" id="req-part-amt" min="1" placeholder="Enter amount" />
+      </div>
+      <div class="form-group">
+        <label>Proposed Next Payment Date *</label>
+        <input type="date" id="req-part-date" />
+      </div>
+      <div class="form-group">
+        <label>Notes / Reference</label>
+        <input type="text" id="req-part-note" placeholder="e.g., Paying 50% today, balance on 10th" />
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn-outline btn-sm" onclick="closePartPaymentRequestModal()">Cancel</button>
+        <button type="button" class="btn-warn btn-sm" onclick="submitPartPaymentRequest()">Submit Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PARTIAL PAYMENT, DATES & DYNAMIC SCHEDULE MODAL -->
+  <div id="admin-partpay-modal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:720px;">
+      <h3 id="adm-pp-title" style="margin-bottom:10px; color:#fcd34d;">💰 Manage Partial Payment, Dates &amp; Schedule</h3>
+      <input type="hidden" id="adm-pp-uid" />
+
+      <div class="switch-row" style="margin-bottom:12px;">
+        <div>
+          <strong style="font-size:0.88rem;">Allow Client "Request Part Payment" Option</strong>
+          <div style="font-size:0.75rem; color:var(--muted);">Default is OFF for all users. Turn ON only for users you allow.</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="adm-pp-allow-toggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="grid-3" style="gap:10px;">
+        <div class="form-group">
+          <label>Partial Amount Paid So Far</label>
+          <input type="number" id="adm-pp-paid" min="0" value="0" oninput="refreshAdminPartPayPreview()" />
+        </div>
+        <div class="form-group">
+          <label>Next Part Payment Date</label>
+          <input type="date" id="adm-pp-next-date" />
+        </div>
+        <div class="form-group">
+          <label>Full Payment Date</label>
+          <input type="date" id="adm-pp-full-date" />
+        </div>
+      </div>
+
+      <div id="adm-pp-live-summary" class="cred-box" style="margin-top:4px; margin-bottom:12px; font-size:0.83rem;"></div>
+
+      <div class="cred-box" style="margin-top:0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <strong style="font-size:0.86rem; color:#93c5fd;">📅 Additional Part Payment Dates &amp; Entries</strong>
+          <button type="button" class="btn-outline btn-sm" onclick="addInstallmentRow()">➕ Add Date Row</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Installment / Label</th><th>Amount</th><th>Status / Note</th><th>Remove</th></tr>
+            </thead>
+            <tbody id="adm-pp-rows-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
+        <button type="button" class="btn-outline btn-sm" onclick="closeAdminPartPayModal()">Cancel</button>
+        <button type="button" class="btn-success btn-sm" onclick="saveAdminPartPayData()">💾 Save Partial Payment &amp; Dates</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN RECEIPTS & PAYMENT PROOFS MODAL -->
+  <div id="admin-receipts-modal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:720px;">
+      <h3 id="adm-rcpt-title" style="margin-bottom:10px; color:#6ee7b7;">🧾 Client Payment Receipts &amp; Proofs</h3>
+      <input type="hidden" id="adm-rcpt-uid" />
+
+      <div class="table-wrap" style="max-height:240px; overflow-y:auto; margin-bottom:12px;">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Uploaded By</th><th>Amount / Ref</th><th>File</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="adm-rcpt-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="cred-box">
+        <strong style="font-size:0.85rem; color:#93c5fd;">➕ Upload Receipt on Behalf of Client (Auto-Compressed)</strong>
+        <div class="grid-3" style="gap:8px; margin-top:8px;">
+          <div class="form-group"><label>Date</label><input type="date" id="adm-rcpt-date" /></div>
+          <div class="form-group"><label>Amount</label><input type="number" id="adm-rcpt-amt" value="0" /></div>
+          <div class="form-group"><label>Ref / Note</label><input type="text" id="adm-rcpt-note" placeholder="UTR / Txn ID" /></div>
+        </div>
+        <div class="form-group"><label>Receipt File (JPG, PNG, WEBP auto-compressed or PDF under 750 KB)</label><input type="file" id="adm-rcpt-file" accept="image/jpeg,image/png,image/webp,.pdf" /></div>
+        <button type="button" class="btn-primary btn-sm" onclick="adminUploadReceiptForClient()">Save Receipt</button>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+        <button type="button" class="btn-outline btn-sm" onclick="closeAdminReceiptsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW FULL CLIENT DETAILS & PROOF MODAL (Admin) -->
+  <div id="view-client-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 style="margin-bottom:12px;">👤 Full Client Details &amp; Verification</h3>
+      <div id="view-client-body" style="font-size:0.88rem;"></div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+        <button type="button" class="btn-outline btn-sm" onclick="document.getElementById('view-client-modal').classList.add('hidden')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN HISTORY MANAGER MODAL -->
+  <div id="admin-history-modal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:660px;">
+      <h3 id="hist-modal-title" style="margin-bottom:10px;">🧾 Manage Client Renewal &amp; Trial History</h3>
+      <input type="hidden" id="hist-modal-uid" />
+
+      <div class="table-wrap" style="max-height:220px; overflow-y:auto; margin-bottom:14px;">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Description / Type</th><th>PCs</th><th>Amount</th><th>New Expiry</th><th>Action</th></tr>
+          </thead>
+          <tbody id="admin-hist-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="cred-box">
+        <strong style="font-size:0.85rem; color:#60a5fa;">➕ Add / Record Manual History Entry</strong>
+        <div class="grid-3" style="gap:8px; margin-top:8px;">
+          <div class="form-group"><label>Date</label><input type="date" id="new-hist-date" /></div>
+          <div class="form-group"><label>Type / Label</label><input type="text" id="new-hist-label" placeholder="e.g., 30d Renewal or 2-Hr Trial" /></div>
+          <div class="form-group"><label>PC Count</label><input type="number" id="new-hist-pcs" value="5" min="5" /></div>
+        </div>
+        <div class="grid-3" style="gap:8px;">
+          <div class="form-group"><label>Amount Paid</label><input type="number" id="new-hist-amt" value="17500" /></div>
+          <div class="form-group"><label>Days Added</label><input type="number" id="new-hist-days" value="30" /></div>
+          <div class="form-group"><label>Expiry Date</label><input type="date" id="new-hist-exp" /></div>
+        </div>
+        <button type="button" class="btn-primary btn-sm" onclick="addAdminHistoryEntry()">Save History Record</button>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+        <button type="button" class="btn-outline btn-sm" onclick="document.getElementById('admin-history-modal').classList.add('hidden')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT CLIENT MODAL (Admin) -->
+  <div id="edit-client-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 id="edit-modal-heading" style="margin-bottom:12px;">✏️ Edit Client Plan, Expiry &amp; Headscale</h3>
+      <input type="hidden" id="edit-uid" />
+      <input type="hidden" id="edit-is-new" value="0" />
+
+      <div class="grid-2" style="gap:10px;">
+        <div class="form-group"><label>Client Name *</label><input type="text" id="edit-name" required /></div>
+        <div class="form-group"><label>Email ID *</label><input type="email" id="edit-email" required /></div>
+      </div>
+      <div class="grid-2" style="gap:10px;">
+        <div class="form-group"><label>Phone Number</label><input type="text" id="edit-phone" /></div>
+        <div class="form-group"><label>Admin Note / Label</label><input type="text" id="edit-account-pass" placeholder="Optional internal note" /></div>
+      </div>
+      <div class="grid-2" style="gap:10px;">
+        <div class="form-group"><label>Current Address</label><input type="text" id="edit-address" /></div>
+        <div class="form-group">
+          <label>Service / Payment Status</label>
+          <select id="edit-service-status">
+            <option value="awaiting_payment">⏳ Awaiting Payment (No Expiry Yet)</option>
+            <option value="requested">🚀 Service Requested (Pending Approval)</option>
+            <option value="active">✅ Active (Payment Approved — Counting Days)</option>
+            <option value="rejected">❌ Rejected / Suspended</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-4" style="gap:8px;">
+        <div class="form-group">
+          <label>Currency</label>
+          <select id="edit-currency">
+            <option value="INR">₹ INR</option>
+            <option value="USD">$ USD</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Per-PC Rate</label><input type="number" id="edit-rent" value="3500" /></div>
+        <div class="form-group"><label>PC Qty (Min. 5)</label><input type="number" id="edit-pccount" value="5" min="5" /></div>
+        <div class="form-group"><label>Discount (%)</label><input type="number" id="edit-discount" value="0" min="0" max="100" /></div>
+      </div>
+
+      <div class="grid-3" style="gap:10px;">
+        <div class="form-group"><label>Total Period (Days)</label><input type="number" id="edit-days" value="30" /></div>
+        <div class="form-group"><label>Start Date</label><input type="date" id="edit-start" /></div>
+        <div class="form-group"><label>Expiry Date (Add/Reduce)</label><input type="date" id="edit-expiry" /></div>
+      </div>
+
+      <hr style="border-color:var(--border); margin:10px 0;" />
+      <div class="grid-2" style="gap:10px;">
+        <div class="form-group"><label>CPU</label><input type="text" id="edit-cpu" placeholder="High-Clock CPU" /></div>
+        <div class="form-group"><label>DDR5 RAM</label><input type="text" id="edit-ram" placeholder="64GB DDR5" /></div>
+      </div>
+      <div class="grid-2" style="gap:10px;">
+        <div class="form-group"><label>Graphics Card (GPU)</label><input type="text" id="edit-gpu" placeholder="High-VRAM GPU" /></div>
+        <div class="form-group"><label>Storage</label><input type="text" id="edit-storage" placeholder="1TB NVMe SSD" /></div>
+      </div>
+      <div class="form-group"><label>BYOL Notes</label><input type="text" id="edit-notes" placeholder="User-licensed 3D / AI / Video / Games" /></div>
+
+      <hr style="border-color:var(--border); margin:10px 0;" />
+      <div class="grid-4" style="gap:8px;">
+        <div class="form-group"><label>Headscale IP</label><input type="text" id="edit-hs-ip" placeholder="100.64.0.x" /></div>
+        <div class="form-group"><label>Headscale Port</label><input type="text" id="edit-hs-port" placeholder="3389" /></div>
+        <div class="form-group"><label>Session Username</label><input type="text" id="edit-hs-user" placeholder="User" /></div>
+        <div class="form-group"><label>Session Password</label><input type="text" id="edit-hs-pass" placeholder="Pass@123" /></div>
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:10px;">
+        <button type="button" class="btn-outline btn-sm" onclick="closeEditModal()">Cancel</button>
+        <button type="button" class="btn-primary btn-sm" onclick="saveClientEdits()">Save Client Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/919790342116?text=Hi%20admin%2C%20I%20need%20help%20with%20my%20Cloud%20PC%20via%20Headscale." target="_blank" rel="noopener noreferrer" class="wa-float">
+    💬 WhatsApp (+91)
+  </a>
+
+  <script type="module">
+    import { doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { renderCatalogAndTerms } from "./js/catalog-and-terms.js";
+    import {
+      db,
+      ADMIN_EMAIL,
+      WA_IN,
+      escapeHtml,
+      initAuthModule
+    } from "./js/core-and-auth.js";
+    import { initBillingAndReceipts } from "./js/billing-and-receipts.js";
+    import { initTimersAndAdmin } from "./js/timers-and-admin.js";
+
+    let currentUser = null;
+    let currentClientData = null;
+    let kycRequired = false;
+    let showTimerToAll = false;
+    let currentBroadcast = "";
+    let lastSeenBroadcastId = null;
+    let currentSysOnline = true;
+    let lastSysStateSeen = null;
+    let defaultTimerHours = 102;
+    let activeOffers = [];
+    let activePromos = [];
+
+    function shouldClientSeeTimer(d) {
+      const t = d && d.hourlyTimer;
+      if (!t || !t.expiresAt) return false;
+      const vis = t.visibility || "auto";
+      if (vis === "hide") return false;
+      if (vis === "show") return true;
+      return Boolean(t.active) || Boolean(showTimerToAll);
+    }
+
+    function showModal(title, body, customWaUrl = null, renewUid = null) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").textContent = body;
+      document.getElementById("modal-wa-btn").href = customWaUrl || `https://wa.me/${WA_IN}`;
+      const renewBtn = document.getElementById("modal-renew-timer-btn");
+      if (renewUid) {
+        renewBtn.textContent = `🔄 Reset +${defaultTimerHours}h Now`;
+        renewBtn.classList.remove("hidden");
+      } else {
+        renewBtn.classList.add("hidden");
+      }
+      document.getElementById("popout-modal").classList.remove("hidden");
+    }
+
+    window.closeModal = () => document.getElementById("popout-modal").classList.add("hidden");
+    window.openNoticePopout = () => {
+      if (currentBroadcast) showModal("📢 Important Update from Admin", currentBroadcast);
+    };
+    window.openTermsModal = () => document.getElementById("terms-modal").classList.remove("hidden");
+    window.closeTermsModal = () => document.getElementById("terms-modal").classList.add("hidden");
+
+    function triggerSysStatusPopout(isOnline) {
+      if (isOnline) {
+        showModal(
+          "🟢 All Cloud PCs Live & Online",
+          "All Lattice Cloud PC workstations over Headscale are live with low latency and high connectivity.\n\nWhatsApp, SMS & Calls: +919790342116 | SMS & Calls: +19547512404"
+        );
+      } else {
+        showModal(
+          "🛠️ Scheduled Maintenance",
+          "We are currently under scheduled maintenance and will be back shortly. Thank you for your patience!\n\nFor urgent queries: WhatsApp, SMS & Calls +919790342116 | SMS & Calls +19547512404"
+        );
+      }
+    }
+
+    renderCatalogAndTerms();
+
+    const billingApi = initBillingAndReceipts({
+      getCurrentUser: () => currentUser,
+      getCurrentClientData: () => currentClientData,
+      setCurrentClientData: (d) => { currentClientData = d; },
+      getActivePromos: () => activePromos,
+      getDefaultTimerHours: () => defaultTimerHours,
+      shouldClientSeeTimer,
+      showModal
+    });
+
+    const adminApi = initTimersAndAdmin({
+      getCurrentUser: () => currentUser,
+      getCurrentClientData: () => currentClientData,
+      getDefaultTimerHours: () => defaultTimerHours,
+      setDefaultTimerHours: (v) => { defaultTimerHours = v; },
+      getActiveOffers: () => activeOffers,
+      setActiveOffers: (v) => { activeOffers = v; },
+      getActivePromos: () => activePromos,
+      setActivePromos: (v) => { activePromos = v; },
+      calcTotals: billingApi.calcTotals,
+      shouldClientSeeTimer,
+      showModal,
+      closeModal: window.closeModal,
+      onOffersOrPromosUpdated: () => {
+        renderPublicOffersGrid();
+        billingApi.syncPromoSelect();
+        if (currentClientData) billingApi.renderClientBillingAndReceipts(currentClientData);
+      }
+    });
+
+    function renderPublicOffersGrid() {
+      const grid = document.getElementById("user-offers-grid");
+      if (!grid) return;
+      const visibleOffers = activeOffers.filter((o) => o.active !== false);
+      const visiblePromos = activePromos.filter((p) => p.active !== false);
+
+      if (visibleOffers.length === 0 && visiblePromos.length === 0) {
+        grid.innerHTML = `
+          <div class="offer-box">
+            <div>
+              <span class="badge badge-active">🎁 Standard Perk</span>
+              <div style="font-weight:700; margin-top:6px;">2-Hour Free Trial &amp; +2 Referral Days</div>
+              <p style="font-size:0.81rem; color:var(--muted); margin-top:3px;">New signed-up clients get a 2-hour trial and +2 bonus days per referred friend (min. 5 users/plan).</p>
+            </div>
+          </div>`;
+        return;
+      }
+
+      let html = visibleOffers.map((o) => `
+        <div class="offer-box">
+          <div>
+            <span class="badge badge-active">${escapeHtml(o.tag || "Special Offer")}</span>
+            <div style="font-weight:700; margin-top:6px;">${escapeHtml(o.title)}</div>
+            <p style="font-size:0.81rem; color:var(--muted); margin-top:3px;">${escapeHtml(o.description)}</p>
+          </div>
+          ${o.code ? `<div style="font-size:0.78rem; color:#fcd34d;">Code: <span class="promo-chip-code">${escapeHtml(o.code)}</span></div>` : ""}
+        </div>`).join("");
+
+      html += visiblePromos.map((p) => {
+        const labelVal = p.type === "flat" ? `${p.value} Off` : `${p.value}% Off`;
+        return `
+          <div class="offer-box" style="border-color:rgba(16,185,129,0.45);">
+            <div>
+              <span class="badge badge-warn">🎟️ Promocode • ${escapeHtml(labelVal)}</span>
+              <div style="font-weight:700; margin-top:6px;">Use Code: <span class="promo-chip-code">${escapeHtml(p.code)}</span></div>
+              <p style="font-size:0.81rem; color:var(--muted); margin-top:3px;">${escapeHtml(p.note || "Applies directly to your billable total.")}</p>
+            </div>
+            <button type="button" class="btn-success btn-sm" onclick="quickUsePromoCode('${escapeHtml(p.code)}')">Select ${escapeHtml(p.code)}</button>
+          </div>`;
+      }).join("");
+
+      grid.innerHTML = html;
+    }
+
+    initAuthModule({
+      getKycRequired: () => kycRequired,
+      getCurrentBroadcast: () => currentBroadcast,
+      onResetSessionState: () => {
+        currentClientData = null;
+        billingApi.resetClientState();
+        adminApi.resetAdminCache();
+      },
+      onUserChange: (user) => {
+        currentUser = user;
+        if (!user) return;
+        if (user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+          adminApi.loadAdminPanel();
+        } else {
+          billingApi.loadClientDashboard(user.uid);
+        }
+      }
+    });
+
+    onSnapshot(doc(db, "settings", "global"), (snap) => {
+      const data = snap.exists() ? snap.data() : {};
+      kycRequired = !!data.kycRequired;
+      showTimerToAll = !!data.showTimerToAll;
+      currentBroadcast = data.broadcast || "";
+      const broadcastId = data.broadcastId || 0;
+      const sysOnline = data.sysOnline !== false;
+      currentSysOnline = sysOnline;
+      activeOffers = Array.isArray(data.offersList) ? data.offersList : [];
+      activePromos = Array.isArray(data.promocodesList) ? data.promocodesList : [];
+
+      defaultTimerHours = Number(data.defaultTimerHours || 102);
+      const defDisp = document.getElementById("disp-default-hours");
+      const defInp = document.getElementById("admin-default-hours-inp");
+      const btnLbl = document.getElementById("btn-hrs-lbl");
+      const customHrsInp = document.getElementById("timer-custom-hours-inp");
+      if (defDisp) defDisp.textContent = defaultTimerHours;
+      if (defInp && document.activeElement !== defInp) defInp.value = defaultTimerHours;
+      if (btnLbl) btnLbl.textContent = defaultTimerHours;
+      if (customHrsInp && !customHrsInp.value && document.activeElement !== customHrsInp) {
+        customHrsInp.value = defaultTimerHours;
+      }
+
+      const showAllToggle = document.getElementById("toggle-show-timer-all");
+      if (showAllToggle) {
+        showAllToggle.checked = showTimerToAll;
+        document.getElementById("show-timer-all-label").textContent = showTimerToAll ? "ON (Visible to All)" : "OFF (Per-User Only)";
+      }
+
+      renderPublicOffersGrid();
+      billingApi.syncPromoSelect();
+      if (currentUser && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+        adminApi.renderAdminOffersAndPromosLists();
+      }
+      if (currentClientData && currentUser && currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+        billingApi.renderClientTimerCard(currentClientData);
+        billingApi.renderClientBillingAndReceipts(currentClientData);
+      }
+
+      const sysPill = document.getElementById("header-sys-status");
+      const maintBanner = document.getElementById("global-maint-banner");
+      if (sysOnline) {
+        sysPill.className = "sys-pill";
+        sysPill.innerHTML = `<span class="dot"></span> All Cloud PCs Online`;
+        maintBanner.classList.add("hidden");
+      } else {
+        sysPill.className = "sys-pill maint";
+        sysPill.innerHTML = `<span class="dot"></span> Under Maintenance`;
+        maintBanner.classList.remove("hidden");
+      }
+
+      if (lastSysStateSeen === null) {
+        lastSysStateSeen = sysOnline;
+        if (!sysOnline) triggerSysStatusPopout(false);
+      } else if (lastSysStateSeen !== sysOnline) {
+        lastSysStateSeen = sysOnline;
+        triggerSysStatusPopout(sysOnline);
+      }
+
+      const sysToggle = document.getElementById("toggle-sys");
+      if (sysToggle) {
+        sysToggle.checked = sysOnline;
+        document.getElementById("sys-toggle-title").textContent = sysOnline ? "All Cloud PCs Online" : "Maintenance Active";
+      }
+
+      const kycBox = document.getElementById("kyc-signup-fields");
+      const aadhaarInp = document.getElementById("signup-aadhaar");
+      const proofInp = document.getElementById("signup-proof");
+      if (kycRequired) {
+        kycBox.classList.remove("hidden");
+        aadhaarInp.required = true;
+        proofInp.required = true;
+      } else {
+        kycBox.classList.add("hidden");
+        aadhaarInp.required = false;
+        proofInp.required = false;
+      }
+
+      const toggleEl = document.getElementById("toggle-kyc");
+      if (toggleEl) {
+        toggleEl.checked = kycRequired;
+        document.getElementById("kyc-status-label").textContent = kycRequired ? "Currently ON" : "Currently OFF";
+      }
+
+      const banner = document.getElementById("broadcast-banner");
+      if (currentBroadcast && currentUser) {
+        document.getElementById("broadcast-text").textContent = currentBroadcast;
+        banner.classList.remove("hidden");
+
+        if (broadcastId && broadcastId !== lastSeenBroadcastId) {
+          lastSeenBroadcastId = broadcastId;
+          if (currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+            showModal("📢 Important Announcement from Admin", currentBroadcast);
+          }
+        }
+      } else {
+        banner.classList.add("hidden");
+      }
+    });
+
+    setInterval(() => {
+      triggerSysStatusPopout(currentSysOnline);
+    }, 5 * 60 * 1000);
+
+    adminApi.startTickers();
+  </script>
+</body>
+</html>
